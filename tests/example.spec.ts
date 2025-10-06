@@ -1,30 +1,22 @@
 import { test, expect } from "@playwright/test";
+import { BasePage } from "../pages/basepage";
+import { StorePage } from "../pages/yourStorePage";
 
-test.describe("Suite de tests", async () => {
-  test("Test input Iphone", async ({ page }) => {
-    await test.step("Visita la página", async () => {
-      await page.goto("https://opencart.abstracta.us/");
-    });
+test.describe("Suite de tests",() => {
+  let base: BasePage;
+  let store: StorePage;
 
-    await test.step("Realiza una búsqueda", async () => {
-      await page.getByPlaceholder("Search").fill("Iphone");
+  test.beforeEach("Abrir Pagina",async ({page})=>{
+    base = new BasePage(page);
+    store = new StorePage (page);
+    await base.loadweb("https://opencart.abstracta.us/");
 
-      await page.getByPlaceholder("Search").press("Enter");
-      await page.pause();
-    });
-  });
-
-  test("Test click to MacBook", async ({ page }) => {
-    await test.step("Visita la página", async () => {
-      await page.goto("https://opencart.abstracta.us/");
-    });
-
-    await test.step("Click en producto", async () => {
-      await page.getByText("MacBook").click();
-      await page.screenshot({
-        path: "./captures/" + Date.now() + "screenshot.jpg",
-      });
-      await page.pause();
-    });
-  });
+  })
+  test("Test input IphoneJJ", async ({page}) => {
+    await store.searchStore();
+    await store.confirmationStore();
+  })
+  test("Test click to MacBook", async ({page}) => {
+    await store.searchProduct();
+   })  
 });
