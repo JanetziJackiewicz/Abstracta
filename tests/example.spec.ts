@@ -1,5 +1,5 @@
 import { test, expect } from "@playwright/test";
-import { BasePage } from "../pages/basepage";
+import { BasePage } from "../pages/basePage";
 import { StorePage } from "../pages/yourStorePage";
 
 test.describe("Suite de tests",() => {
